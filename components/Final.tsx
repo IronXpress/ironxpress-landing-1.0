@@ -1,6 +1,5 @@
-import { IronMark, LogoHorizontal } from "./Logo";
+import { LogoHorizontal } from "./Logo";
 import { Icon } from "./Icon";
-import { Magnetic } from "./Effects";
 import { whatsappLink } from "@/lib/site";
 
 export function Final() {
@@ -17,18 +16,12 @@ export function Final() {
             Your first pickup takes thirty seconds to book. We take care of everything after that.
           </p>
           <div className="hero-ctas" data-reveal>
-            <Magnetic href="#book">
+            <a href="#book" className="btn btn-primary">
               Book your first pickup <Icon name="arrow" size={18} className="arrow" />
-            </Magnetic>
-            <Magnetic href={whatsappLink()} className="btn btn-ghost">
+            </a>
+            <a href={whatsappLink()} className="btn btn-ghost">
               <Icon name="whatsapp" size={20} /> Chat on WhatsApp
-            </Magnetic>
-          </div>
-          <div className="speed" aria-hidden="true">
-            <i className="streak" style={{ animationDelay: "0s", top: "38%" }} />
-            <i className="streak" style={{ animationDelay: "0.9s", top: "62%" }} />
-            <i className="streak" style={{ animationDelay: "1.7s", top: "50%" }} />
-            <IronMark />
+            </a>
           </div>
         </div>
       </section>

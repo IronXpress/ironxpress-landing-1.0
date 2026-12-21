@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { Magnetic } from "./Effects";
 import { Icon } from "./Icon";
 
 type Item = [name: string, note: string, price: number];
@@ -91,9 +90,9 @@ export function Pricing() {
           <p className="note">
             {plan.blurb} Sample prices for this preview; final prices will be set before launch.
           </p>
-          <Magnetic href="#book" className="btn btn-dark">
+          <a href="#book" className="btn btn-dark">
             Book a pickup <Icon name="arrow" size={18} className="arrow" />
-          </Magnetic>
+          </a>
         </div>
       </div>
     </section>
