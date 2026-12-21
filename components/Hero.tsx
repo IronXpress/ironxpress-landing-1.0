@@ -1,28 +1,25 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type FormEvent, type PointerEvent } from "react";
-import { IronMark } from "./Logo";
-import { Icon } from "./Icon";
-import { Magnetic } from "./Effects";
-import { Steam } from "./Steam";
+import { useState, type CSSProperties, type FormEvent } from "react";
+import { Icon, type IconName } from "./Icon";
+import { HeroPhone } from "./HeroPhone";
+import { StoreButtons } from "./StoreButtons";
 import { whatsappLink } from "@/lib/site";
 
 const LINES = [["Crisp", "clothes."], ["Zero", "effort."]];
 const SLOTS = ["Today, 6–8 pm", "Tomorrow, 8–10 am", "Tomorrow, 6–8 pm"];
-const GARMENTS = ["Shirts", "Trousers", "Kurtas", "Sarees", "Suits", "School uniforms", "Bedsheets", "Dupattas", "Blazers", "Lehengas"];
+const PERKS: [IconName, string][] = [
+  ["doorstep", "Free Doorstep Pickup"],
+  ["clock", "Same-Day Delivery"],
+  ["steam", "Hand Steam-Pressed"],
+  ["route", "Live Garment Tracking"],
+  ["bolt", "3-Hour Express"],
+  ["fold", "Neatly Folded"],
+];
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
   const [slot, setSlot] = useState(0);
   const [msg, setMsg] = useState("");
-
-  const move = (e: PointerEvent<HTMLElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
-    el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
-  };
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,7 +33,7 @@ export function Hero() {
 
   let i = 0;
   return (
-    <section className="hero" id="top" ref={ref} onPointerMove={move}>
+    <section className="hero" id="top">
       <div className="hero-grid" aria-hidden="true" />
       <div className="wrap hero-in">
         <div>
@@ -64,12 +61,12 @@ export function Hero() {
             Watch it all happen live in the app.
           </p>
           <div className="hero-ctas">
-            <Magnetic href="#book">
+            <a href="#book" className="btn btn-primary">
               Book a pickup <Icon name="arrow" size={18} className="arrow" />
-            </Magnetic>
-            <Magnetic href={whatsappLink()} className="btn btn-ghost">
+            </a>
+            <a href={whatsappLink()} className="btn btn-ghost">
               <Icon name="whatsapp" size={20} /> Chat on WhatsApp
-            </Magnetic>
+            </a>
           </div>
           <div className="hero-facts">
             <span><Icon name="doorstep" size={18} /> Free doorstep pickup</span>
@@ -79,13 +76,7 @@ export function Hero() {
         </div>
 
         <div className="stage">
-          <div className="glow-floor" aria-hidden="true" />
-          <div className="stage-iron">
-            <div className="iron-float">
-              <IronMark className="hero-iron" soleClassName="sole" title="The IronXpress iron" />
-            </div>
-          </div>
-          <Steam className="steam" />
+          <div className="stage-glow" aria-hidden="true" />
           <div className="chip-float chip-a" aria-hidden="true">
             <span className="ic"><Icon name="scooter" size={20} /></span>
             <span>Rider on the way<small>Arriving in 12 min</small></span>
@@ -94,7 +85,8 @@ export function Hero() {
             <span className="ic"><Icon name="check" size={20} /></span>
             <span>14 pieces pressed<small>Out for delivery</small></span>
           </div>
-
+          <HeroPhone />
+          <StoreButtons className="stores hero-stores" />
         </div>
       </div>
 
@@ -121,14 +113,20 @@ export function Hero() {
         </form>
       </div>
 
-      <div className="marquee" aria-label="What we iron">
+      <div className="marquee" role="region" aria-label="Why IronXpress">
         <div className="marquee-track">
           {[0, 1].map((k) => (
-            <span key={k} aria-hidden={k === 1 ? true : undefined}>
-              {GARMENTS.map((g) => (
-                <span key={g}>{g}</span>
+            <div className="marquee-set" key={k} aria-hidden={k === 1 ? true : undefined}>
+              {PERKS.map(([icon, label]) => (
+                <span className="marquee-item" key={label}>
+                  <Icon name={icon} size={20} className="mi-ic" />
+                  {label}
+                  <svg className="mi-sep" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" fill="currentColor" />
+                  </svg>
+                </span>
               ))}
-            </span>
+            </div>
           ))}
         </div>
       </div>

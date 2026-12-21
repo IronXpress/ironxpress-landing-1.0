@@ -1,6 +1,5 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { PressStory } from "@/components/PressStory";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Tracking } from "@/components/Tracking";
 import { Pricing } from "@/components/Pricing";
@@ -10,6 +9,7 @@ import { AppBand } from "@/components/AppBand";
 import { Faq } from "@/components/Faq";
 import { Final } from "@/components/Final";
 import { RevealObserver } from "@/components/Effects";
+import { BrandSwitcher } from "@/components/BrandSwitcher";
 
 export default function Home() {
   return (
@@ -17,7 +17,6 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <PressStory />
         <HowItWorks />
         <Tracking />
         <Pricing />
@@ -28,6 +27,7 @@ export default function Home() {
       </main>
       <Final />
       <RevealObserver />
+      <BrandSwitcher />
     </>
   );
 }

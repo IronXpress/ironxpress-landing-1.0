@@ -1,6 +1,6 @@
 import { Icon } from "./Icon";
 import { Wordmark } from "./Logo";
-import { site } from "@/lib/site";
+import { StoreButtons } from "./StoreButtons";
 
 const ORDER = [
   ["Shirts", 6],
@@ -20,19 +20,8 @@ export function AppBand() {
             Book a pickup in three taps, set your usual order once and reorder it every week. Pay in the app and
             track every piece.
           </p>
-          <div className="stores" data-reveal>
-            <a className="store-btn" href={site.appStoreUrl || "#app"}>
-              <Icon name="apple" size={26} />
-              <span>
-                <small>{site.appStoreUrl ? "Download on the" : "Coming soon on the"}</small>App Store
-              </span>
-            </a>
-            <a className="store-btn" href={site.playStoreUrl || "#app"}>
-              <Icon name="play" size={24} />
-              <span>
-                <small>{site.playStoreUrl ? "Get it on" : "Coming soon on"}</small>Google Play
-              </span>
-            </a>
+          <div data-reveal>
+            <StoreButtons />
           </div>
         </div>
         <div className="phone" data-reveal role="img" aria-label="The IronXpress app: booking a pickup">
@@ -40,7 +29,7 @@ export function AppBand() {
           <div className="phone-screen">
             <div className="ui">
               <div className="ui-top">
-                <Wordmark color="#0a1228" />
+                <Wordmark color="var(--deep)" />
                 <Icon name="bell" size={20} />
               </div>
               <h4>What are we pressing today?</h4>

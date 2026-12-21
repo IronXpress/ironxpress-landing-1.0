@@ -17,3 +17,18 @@ export const WORD_MAIN = "M4.75 0 17.35 -50.4H26.86L14.26 0ZM23.55 0 32.48 -35.7
 /** The X, drawn in the accent colour. */
 export const WORD_X = "M134.22 0 155.34 -25.42 146.97 -50.4H157.77L163.22 -32.18H164.52L179.08 -50.4H189.88L169.02 -25.42L177.42 0H166.62L161.13 -18.65H159.84L145.02 0Z";
 export const WORD_VIEWBOX = "1.90 -53.10 370.20 70.20";
+
+// ---- Original iron (with the round dial), from the brand kit's symbol SVG ----
+export const ORIG_VIEWBOX = "-115.82 11.68 352.14 116.64";
+/** Speed wedge behind the iron (draw at 20% opacity). */
+export const ORIG_WEDGE = "M26 86 L-60 92 L26 98 Z";
+/** The hot soleplate that trails off behind the iron. */
+export const ORIG_SOLE = "M-112 119 L24 114 H232 L222 124 H24 Z";
+/** Handle grip on top. */
+export const ORIG_GRIP = "M124 16 H140 Q144 16 144 20 V24 H120 V20 Q120 16 124 16 Z";
+/** Handle and window (fill-rule: evenodd). */
+export const ORIG_HANDLE = "M38 76 L46 34 Q48 24 60 24 H140 Q151 24 156 33 L180 84 H82 A10 10 0 0 0 66 84 H38 Z M66 68 L148 68 L139 47 Q137 42 131 42 H77 Q71 42 70 47 Z";
+/** Body with the dial cut out (fill-rule: evenodd). */
+export const ORIG_BODY = "M24 110 V80 Q24 68 36 68 H118 C168 70 206 88 230 110 Z M84 90 A10 10 0 0 0 64 90 A10 10 0 0 0 84 90 Z";
+/** The temperature dial. */
+export const ORIG_DIAL = { cx: 74, cy: 90, r: 5 };

@@ -48,28 +48,28 @@ export function Tracking() {
           <div className="phone-notch" />
           <div className="phone-screen">
             <svg className="map" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="400" height="400" fill="#e3edf8" />
+              <rect width="400" height="400" style={{ fill: "color-mix(in srgb, var(--ocean) 12%, #fff)" }} />
               {[40, 110, 190, 270, 350].map((v) => (
                 <g key={v}>
                   <line x1={v} y1="0" x2={v + 30} y2="400" stroke="#fff" strokeWidth="10" />
                   <line x1="0" y1={v} x2="400" y2={v - 25} stroke="#fff" strokeWidth="10" />
                 </g>
               ))}
-              <rect x="250" y="210" width="90" height="70" rx="12" fill="#cfe3d4" />
-              <path d={ROUTE} fill="none" stroke="#1f7ac4" strokeWidth="7" strokeLinecap="round" strokeDasharray="2 14" />
-              <circle cx="60" cy="330" r="12" fill="#15224a" />
-              <circle cx="330" cy="70" r="14" fill="#ff6a13" />
-              <circle cx="330" cy="70" r="26" fill="#ff6a13" opacity="0.18" />
+              <rect x="250" y="210" width="90" height="70" rx="12" style={{ fill: "color-mix(in srgb, var(--ocean) 22%, #fff)" }} />
+              <path d={ROUTE} fill="none" style={{ stroke: "var(--ocean)" }} strokeWidth="7" strokeLinecap="round" strokeDasharray="2 14" />
+              <circle cx="60" cy="330" r="12" style={{ fill: "var(--navy)" }} />
+              <circle cx="330" cy="70" r="14" style={{ fill: "var(--orange)" }} />
+              <circle cx="330" cy="70" r="26" style={{ fill: "var(--orange)" }} opacity="0.18" />
               <g>
-                <circle r="16" fill="#fff" stroke="#1f7ac4" strokeWidth="4" />
-                <circle r="6" fill="#1f7ac4" />
+                <circle r="16" fill="#fff" style={{ stroke: "var(--ocean)" }} strokeWidth="4" />
+                <circle r="6" style={{ fill: "var(--ocean)" }} />
                 <animateMotion dur="9s" repeatCount="indefinite" path={ROUTE} rotate="0" />
               </g>
             </svg>
             <div className="sheet">
               <div className="eta">
                 <div>
-                  <Wordmark className="sheet-logo" color="#0a1228" />
+                  <Wordmark className="sheet-logo" color="var(--deep)" />
                   <b>12 min</b>
                 </div>
                 <span>On time</span>
